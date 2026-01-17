@@ -2,26 +2,45 @@
 imap <C-h> <C-w>
 inoremap <C-BS> <C-w>
 
-" Command function use to convert latex buffer to pdf using
-" pdflatex
-function! Tex2Pdf()
-  let full_path_name = expand("%:p")
-  echom "executing"
-  if &filetype =~ "plaintex"
-    return
-  else
-    echom "converting from tex to pdf"
+" hook function which reloads floating diagnostics message 
+" when the cursor moves around diferent lines.
+function! FloatingDiagnosticsHook()
+  if mode() == 'n'
+    if exists('b:last_buffer_line') && b:last_buffer_line != line('.')
+      lua vim.diagnostic.open_float()
+    endif
+    let b:last_buffer_line = line('.')
   endif
-
-  try 
-    exec ":silent! !pdflatex " . expand("%:p")
-  catch
-    echom "pdflatex command raise an error"
-    return
-  endtry
-  echom "done!"
 endfunction
 
-nnoremap <C-l> :call Tex2Pdf()<CR>
+" auto-command calls FloatingDiagnosticsHook when cursor moves
+augroup DiagnosticFloat
+  autocmd CursorMoved * silent! call FloatingDiagnosticsHook()
+augroup END
+
 vnoremap f y/<c-r>+<CR>
 nnoremap <silent> ! :nohl<CR>
+
+" Easy window switch
+nnoremap <C-l> <C-w>l
+nnoremap <C-h> <C-w>h
+nnoremap <C-k> <C-w>k
+nnoremap <C-j> <C-w>j
+
+function! Resize(amount)
+  let camount = (winnr('l') == winnr() ? (-1) * a:amount : a:amount)
+  execute 'vertical resize ' . (camount > 0 ? '+' : '') . camount
+endfunction
+
+function! VResize(amount)
+  let camount = (winnr('j') == winnr() ? (-1) * a:amount : a:amount)
+  execute 'resize ' . (camount > 0 ? '+' : '') . camount
+endfunction
+
+nnoremap <silent> <C-A-l> :call Resize(+5)<CR>
+nnoremap <silent> <C-A-h> :call Resize(-5)<CR>
+nnoremap <silent> <C-A-j> :call VResize(+5)<CR>
+nnoremap <silent> <C-A-k> :call VResize(-5)<CR>
+
+nnoremap <silent> [g <Plug>(coc-diagnostic-prev)
+nnoremap <silent> ]g <Plug>(coc-diagnostic-next)

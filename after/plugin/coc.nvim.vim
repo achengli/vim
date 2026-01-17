@@ -8,7 +8,6 @@ function! CheckBackspace() abort
   return !col || getline('.')[col - 1]  =~# '\s'
 endfunction
 
-
 " Use `<c-n>` and `<c-p>` to navigate diagnostics
 nmap <silent><nowait> <c-p> <Plug>(coc-diagnostic-prev)
 nmap <silent><nowait> <c-n> <Plug>(coc-diagnostic-next)

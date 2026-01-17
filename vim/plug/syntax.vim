@@ -1,2 +1,2 @@
 Plug 'https://github.com/gnu-octave/vim-octave.git', {'for': 'octave'}
-Plug 'ap/vim-css-color'
+Plug 'L3MON4D3/LuaSnip'

@@ -1,8 +1,6 @@
 call plug#begin()
-
-let s:p_managers = ['ui', 'syntax','lsp','coding']
-for pm in s:p_managers
-  call Load(g:vimrc . '/vim/plug/' . pm . '.vim')
-endfor
-
+call util#source('plug/ui.vim')
+call util#source('plug/syntax.vim')
+" call util#source('plug/lsp.vim')
+call util#source('plug/coding.vim')
 call plug#end()

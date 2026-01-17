@@ -1,79 +1,49 @@
-function! util#KaTeX()
-  call insert("{{< katex >}} {{< /katex >}}")
-endfunction
-
-function! util#StrSplit(str, spl)
-  " ============================ FUNCTION ==================================
-  "        NAME: util#StrSplit
-  " DESCRIPTION: Split a string into slices separated by a defined character.
-  " The splices are stored into a ordered array.
-  "  PARAMETERS: util#StrSplit (str ::string, spl ::char)
-  "      RETURN: array<string>
-  " ========================================================================
-
-  let l:r = [] | let l:s = ''
-
-  for i in range(0, len(a:str)-1)
-    if a:str[i] == a:spl
-      let l:r = l:r + [l:s] | let l:s = ''
-    else
-      let l:s = l:s . a:str[i]
-    endif
-  endfor
-
-  if strlen(l:s) > 0
-    let l:r = l:r + [l:s]
-  endif
-  
-  return l:r
-
+function! util#source(path)
+	let full_path = $HOME . '/.config/nvim/vim/' . a:path
+	exec 'source ' . full_path
 endfunction
 
 function! util#LoadVimScript()
-  "============================ FUNCTION ===================================
-  "        NAME: LoadVimScript
-  " DESCRIPTION: Automatically loads vimscript source located in the working
-  " directory calling it if has the correct password.
-  "  PARAMETERS:
-  "      RETURN:
-  " ========================================================================
+  " Description: Executes .auto.vim script located in the working directory
+  " where vim is executed but securelly checking if it has defined the correct
+  " password comparing it with hashed result that g:auto_hashkey contains.
+  " Define g:auto_hashkey with your hashed password.
+  "
+  " Run in vimscript `echom sha256("<your password here>") and copy the output
+  " in g:auto_hashkey.
+  "
+  " If you want to allow automatic script in your working directory, create a
+  " file called .auto.vim and write there your commands but first define a
+  " variable called g:auto_password="<your password>". Remember discard this
+  " file from your repositories including the file in .gitignore when using
+  " git or whatever is the mechanism your favourite control version software
+  " uses.
+  let auto = v:false 
 
-  let l:dirs = readdir('.') | let l:auto = v:false
-
-  for dir in l:dirs
-    if dir == '.auto.vim'
-      let l:auto = v:true
+  for d in readdir('.')
+    if d == '.auto.vim'
+      let auto = v:true
     endif
   endfor
-
-  let l:pass_second = ''
-
-  if l:auto == v:true
-
-    let l:auto = v:false
-    let l:auto_password = ''
-
-    for line in readfile(".auto.vim", '', 3)
-      if (len(matchstr(line, "^let g:auto_password \\?= \\?['\"][A-Za-z0-9\\$#_\\-\\+=@%! ]\\+['\"] *$")) > 0)
-        execute line
-        break
+  
+  if auto
+    for l in readfile('.auto.vim')
+      if (l =~ "^ *let *\\(g:\\)\\?auto_password *= *\\(['\"]\\).\\+\\2 *$") > 0
+        let password = substitute(l,
+              \ "^ *let *\\(g:\\)\\?auto_password *= *\\(['\"]\\)\\(.\\+\\)\\2 *$", "\\3", "")
+        if sha256(password) == g:auto_hashkey
+          source .auto.vim
+        endif
       endif
     endfor
-
-    if sha256(g:auto_password) == g:auto_hashkey
-      source .auto.vim
-    endif
-
-    if !exists('g:auto_password_silent')
-      echomsg 'startup .auto.vim file was loaded'
-    endif
-
   endif
 endfunction
 
 augroup AutoFile
-  au VimEnter * call util#LoadVimScript()
+  au!
+  autocmd VimEnter * call util#LoadVimScript()
 augroup END
 
-" sha256 codified key
+" My password sha-256 hashed
 let g:auto_hashkey = "a2897883555df9cfeacada1cce1515ead41209634ec47a525d581e27952b0632"
+

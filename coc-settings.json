@@ -1,26 +1,31 @@
-"languageserver": {
-  "vimls": {
-    "module": "/path/to/vim-language-server/bin/index.js",
-    "args": ["--node-ipc"],
-    "initializationOptions": {
-      "isNeovim": false, 
-      "iskeyword": "@,48-57,_,192-255,-#", 
-      "vimruntime": "",
-      "runtimepath": "",
-      "diagnostic": {
-        "enable": true
-      },
-      "indexes": {
-        "runtimepath": true,
-        "gap": 100,
-        "count": 3,
-        "projectRootPatterns" : ["strange-root-pattern", ".git", "autoload", "plugin"] 
-      },
-      "suggest": {
-        "fromVimruntime": true,
-        "fromRuntimepath": false 
-      }
+{
+  "languageserver": {
+    "ocaml": {
+      "command": "ocamllsp",
+      "args": ["--stdio"],
+      "filetypes": ["ocaml"],
+      "initializationOptions": {},
+      "settings": {}
     },
-    "filetypes": [ "vim" ]
+
+    "pyright.inlayHints.enable": false,
+    "pyright.inlayHints.functionReturnTypes": false,
+    "pyright.inlayHints.variableTypes": false,
+    "pyright.inlayHints.parameterTypes": false,
+
+    "python3": {
+      "enable": true,
+      "command": "pyright-langserver",
+      "args": ["--stdio"],
+      "filetypes": ["python"],
+      "rootPatterns": [
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt",
+        ".git"
+      ],
+      "settings": {}
+    }
   }
 }
