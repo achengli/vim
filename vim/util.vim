@@ -18,14 +18,14 @@ function! util#LoadVimScript()
   " file from your repositories including the file in .gitignore when using
   " git or whatever is the mechanism your favourite control version software
   " uses.
-  let auto = v:false 
+  let auto = v:false
 
   for d in readdir('.')
     if d == '.auto.vim'
       let auto = v:true
     endif
   endfor
-  
+
   if auto
     for l in readfile('.auto.vim')
       if (l =~ "^ *let *\\(g:\\)\\?auto_password *= *\\(['\"]\\).\\+\\2 *$") > 0

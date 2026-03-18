@@ -1,25 +1,35 @@
 source $HOME/.config/nvim/vim/util.vim
 
-" Gnome theme selection | gnome dependant.
-let s:gnome_version = system('gnome-shell --version | grep -Eo "[0-9]+\.[0-9]+"')
-
-if str2nr(s:gnome_version) < 47
-  let s:gnome_theme = system('gsettings get org.gnome.desktop.interface gtk-theme | grep -vE dark')
-else
-  let s:gnome_theme = system('gsettings get org.gnome.desktop.interface color-scheme | grep -E "default"')
-endif
-
 " Load configuration
 for file in ['opt.vim', 'plug/init.vim', 'map.vim', 'lsp.vim', 'conf.vim']
-  call util#source(file)
+    call util#source(file)
 endfor
 
-" Edit after/plugin/colorscheme.rc.vim to change the theme for light and dark
-" modes.
-if len(s:gnome_theme) == 0
-  let g:scheme_variant='dark'
-else
-  let g:scheme_variant='light'
-endif
-" patch
-let g:scheme_variant = 'light'
+function! TransparentBg()
+    hi Normal guibg=NONE ctermbg=NONE
+    hi! link NormalFloat Normal
+    hi! link NormalNC Normal
+    hi! link SignColumn Normal
+    hi NonText guibg=NONE
+    hi LineNr ctermbg=NONE guibg=NONE
+    hi LineNrBelow guibg=NONE
+    hi LineNrAbove guibg=NONE
+    hi StatusLine guibg=NONE guifg=NONE
+    hi FloatBorder guibg=NONE
+    hi EndOfBuffer guibg=none
+    hi Comment gui=italic
+
+    hi TelescopeBorder guibg=none
+    hi TelescopePromptBorder guibg=none
+    hi TelescopeResultsBorder guibg=none
+    hi TelescopePromptTitle guibg=none
+    hi TelescopeTitle guibg=none
+    hi TelescopePreviewBorder guibg=none
+    hi TelescopeResultsBorder guibg=none
+endfunc
+
+augroup BGTRansp
+    autocmd! ColorScheme * call TransparentBg()
+augroup END
+
+color  incognito

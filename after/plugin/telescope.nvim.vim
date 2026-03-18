@@ -5,21 +5,28 @@ lua << EOF
 local actions = require'telescope.actions'
 require'telescope'.setup{
 defaults = {
-  prompt_prefix = '$ ',
-  initial_mode = 'normal',
-  winblend = 0.0,
-  mappings = {
-    n = {
-      ['q'] = actions.close
-    }
-    }
-  },
+    prompt_prefix = '$ ',
+    initial_mode = 'normal',
+    winblend = 0.0,
+    mappings = {
+        n = {
+            ['q'] = actions.close
+        }
+        }
+    },
 extensions = {
-  file_browser = {
-    theme = 'dropdown',
-    hidden = true,
+    file_browser = {
+        layout_strategy = "horizontal",
+        layout_config = {
+            width = 0.9,
+            height = 0.8,
+            preview_width = 0.5,
+        },
+        hidden = true,
+        no_ignore = true,
+
     }
-  }
+    }
 }
 
 require'telescope'.load_extension('file_browser')

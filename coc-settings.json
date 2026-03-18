@@ -1,31 +1,20 @@
 {
-  "languageserver": {
-    "ocaml": {
-      "command": "ocamllsp",
-      "args": ["--stdio"],
-      "filetypes": ["ocaml"],
-      "initializationOptions": {},
-      "settings": {}
+    "[python]": {
+        "inlayHint.enable": false
     },
+    "hover.target": "float",
+    "suggest.enablePreview": true,
+    "languageserver": {
+        "pyright.disableInlayHints": true,
+        "pyright.inlayHints.variableTypes": false,
+        "pyright.inlayHints.parameterNames": false,
+        "pyright.inlayHints.functionReturnTypes": false,
+        "python.analysis.typeCheckingMode": "basic",
+        "python.analysis.autoSearchPaths": true,
+        "python.analysis.useLibraryCodeForTypes": true,
+        "lua.settings.Lua.diagnostics.globals": ["vim"],
+        "lua.settings.Lua.workspace.library": ["~/.config/rc.lua"],
+        "lua.filetypes" : ["lua"],
 
-    "pyright.inlayHints.enable": false,
-    "pyright.inlayHints.functionReturnTypes": false,
-    "pyright.inlayHints.variableTypes": false,
-    "pyright.inlayHints.parameterTypes": false,
-
-    "python3": {
-      "enable": true,
-      "command": "pyright-langserver",
-      "args": ["--stdio"],
-      "filetypes": ["python"],
-      "rootPatterns": [
-        "pyproject.toml",
-        "setup.py",
-        "setup.cfg",
-        "requirements.txt",
-        ".git"
-      ],
-      "settings": {}
     }
-  }
 }
