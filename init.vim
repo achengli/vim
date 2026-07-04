@@ -18,7 +18,10 @@ function! TransparentBg()
     hi FloatBorder guibg=NONE
     hi EndOfBuffer guibg=none
     hi Comment gui=italic
+    hi StatusLine guibg=NONE ctermbg=NONE
 
+    hi TelescopeNormal guibg=none
+    hi TelescopePrompt guibg=none
     hi TelescopeBorder guibg=none
     hi TelescopePromptBorder guibg=none
     hi TelescopeResultsBorder guibg=none
@@ -26,10 +29,16 @@ function! TransparentBg()
     hi TelescopeTitle guibg=none
     hi TelescopePreviewBorder guibg=none
     hi TelescopeResultsBorder guibg=none
+
+    hi StatusLine gui=none cterm=none
+    hi StatusLineNC gui=none cterm=none
+
+    hi StatusLineTerm gui=none cterm=none
+    hi StatusLineTermNC gui=none cterm=none
 endfunc
 
 augroup BGTRansp
     autocmd! ColorScheme * call TransparentBg()
 augroup END
 
-color  incognito
+color hemisu

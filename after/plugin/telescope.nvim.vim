@@ -7,7 +7,7 @@ require'telescope'.setup{
 defaults = {
     prompt_prefix = '$ ',
     initial_mode = 'normal',
-    winblend = 0.0,
+    winblend = 20,
     mappings = {
         n = {
             ['q'] = actions.close
@@ -16,6 +16,7 @@ defaults = {
     },
 extensions = {
     file_browser = {
+        sorting_strategy = "ascending",
         layout_strategy = "horizontal",
         layout_config = {
             width = 0.9,

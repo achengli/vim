@@ -44,3 +44,4 @@ nnoremap <silent> <C-A-k> :call VResize(-5)<CR>
 
 nnoremap <silent> [g <Plug>(coc-diagnostic-prev)
 nnoremap <silent> ]g <Plug>(coc-diagnostic-next)
+nnoremap <silent> fg :lua require'telescope'.extensions.live_grep_args.live_grep_args()<CR>
