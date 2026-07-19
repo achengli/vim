@@ -42,6 +42,6 @@ nnoremap <silent> <C-A-h> :call Resize(-5)<CR>
 nnoremap <silent> <C-A-j> :call VResize(+5)<CR>
 nnoremap <silent> <C-A-k> :call VResize(-5)<CR>
 
-nnoremap <silent> [g <Plug>(coc-diagnostic-prev)
-nnoremap <silent> ]g <Plug>(coc-diagnostic-next)
+nnoremap <silent> [g :lua vim.diagnostic.goto_prev()<CR>
+nnoremap <silent> ]g :lua vim.diagnostic.goto_next()<CR>
 nnoremap <silent> fg :lua require'telescope'.extensions.live_grep_args.live_grep_args()<CR>

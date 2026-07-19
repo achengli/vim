@@ -15,6 +15,10 @@
         "lua.settings.Lua.diagnostics.globals": ["vim"],
         "lua.settings.Lua.workspace.library": ["~/.config/rc.lua"],
         "lua.filetypes" : ["lua"],
-
+        "maxima": {
+            "command": "/Users/tao/.local/bin/maxima-lsp",
+            "filetypes": ["maxima", "mac", "max", "mx"],
+            "rootPatterns": [".git"]
+        }
     }
 }
