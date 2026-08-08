@@ -120,6 +120,25 @@ if lspconfig_ok then
   }
   lspconfig.maxima.setup{ capabilities = capabilities }
 
+  configs.octave = {
+      default_config = {
+          cmd = { 'octave-lsp' },
+          filetypes = { 'octave', 'matlab' },
+          single_file_support = true,
+          root_dir = function(fname)
+              local found = vim.fs.find(
+                  { '.git', 'DESCRIPTION', 'PKG_ADD' },
+                  { path = fname, upward = true }
+              )[1]
+              if found then
+                  return vim.fs.dirname(found)
+              end
+              return vim.fs.dirname(fname) -- lone file: still attach
+          end,
+      },
+  }
+  lspconfig.octave.setup({})
+
   -- Lua
   lspconfig.lua_ls.setup{
     capabilities = capabilities,
