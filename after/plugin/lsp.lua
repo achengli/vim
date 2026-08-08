@@ -97,18 +97,21 @@ if mason_lspconfig_ok then
       'lua_ls',       -- Lua
       'pyright',      -- Python
       'vimls',        -- VimL
+      'ts_ls',        -- TypeScript / JavaScript
     },
     automatic_installation = true,
   })
 end
 
 local lspconfig_ok, lspconfig = pcall(require, 'lspconfig')
+local home_path = os.getenv("HOME")
+
 if lspconfig_ok then
   -- Maxima LSP (custom server)
   local configs = require('lspconfig.configs')
   configs['maxima'] = {
     default_config = {
-      cmd = { '/Users/tao/.local/bin/maxima-lsp' },
+      cmd = { home_path .. '/.local/bin/maxima-lsp' },
       filetypes = { 'maxima', 'mac', 'max', 'mx' },
       root_dir = lspconfig.util.root_pattern('.git', '*.asd'),
       single_file_support = true,
@@ -150,8 +153,46 @@ if lspconfig_ok then
     },
   }
 
+  -- rust analyzer
+  lspconfig.rust_analyzer.setup {
+      settings = {
+          ['rust-analyzer'] = {
+              diagnostics = {
+                  enable = false
+              }
+          }
+      }
+  }
+
   -- VimL
   lspconfig.vimls.setup{ capabilities = capabilities }
+
+  -- TypeScript / JavaScript
+  lspconfig.ts_ls.setup{
+    capabilities = capabilities,
+    settings = {
+      typescript = {
+        inlayHints = {
+          includeInlayParameterNameHints = 'none',
+          includeInlayFunctionParameterTypeHints = false,
+          includeInlayVariableTypeHints = false,
+          includeInlayPropertyDeclarationTypeHints = false,
+          includeInlayFunctionLikeReturnTypeHints = false,
+          includeInlayEnumMemberValueHints = false,
+        },
+      },
+      javascript = {
+        inlayHints = {
+          includeInlayParameterNameHints = 'none',
+          includeInlayFunctionParameterTypeHints = false,
+          includeInlayVariableTypeHints = false,
+          includeInlayPropertyDeclarationTypeHints = false,
+          includeInlayFunctionLikeReturnTypeHints = false,
+          includeInlayEnumMemberValueHints = false,
+        },
+      },
+    },
+  }
 end
 
 -- LSP attach handler (keybindings shared by all LSP clients)
