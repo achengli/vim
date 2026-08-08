@@ -1,4 +1,4 @@
-#  Yassin's neovim setup
+# Yassin's neovim setup
 
 ---
 
