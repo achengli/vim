@@ -10,6 +10,7 @@ Plug 'geetarista/ego.vim'
 Plug 'craftzdog/solarized-osaka.nvim'
 Plug 'dasch/satellite'
 Plug 'noahfrederick/vim-hemisu'
+Plug 'datsfilipe/vesper.nvim'
 
 " Command line
 Plug 'folke/noice.nvim'
