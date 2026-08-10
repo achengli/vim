@@ -138,6 +138,7 @@ if lspconfig_ok then
       },
   }
   lspconfig.octave.setup({})
+  lspconfig.clangd.setup{}
 
   -- Lua
   lspconfig.lua_ls.setup{
