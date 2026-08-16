@@ -138,7 +138,31 @@ if lspconfig_ok then
       },
   }
   lspconfig.octave.setup({})
-  lspconfig.clangd.setup{}
+  lspconfig.clangd.setup{ capabilities = capabilities }
+  lspconfig.ruby_lsp.setup{
+    capabilities = capabilities,
+    init_options = {
+      formatter = 'auto',
+    },
+  }
+  lspconfig.ts_ls.setup{
+      init_options = {
+          plugins = {
+              {
+                  name = "@vue/typescript-plugin",
+                  location = "/usr/local/lib/node_modules/@vue/typescript-plugin",
+                  languages = {"javascript", "typescript", "vue"},
+              },
+          },
+      },
+      filetypes = {
+          "javascript",
+          "typescript",
+          "vue",
+      },
+  }
+
+  lspconfig.astro.setup{}
 
   -- Lua
   lspconfig.lua_ls.setup{
