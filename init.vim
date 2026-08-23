@@ -41,4 +41,5 @@ augroup BGTRansp
     autocmd! ColorScheme * call TransparentBg()
 augroup END
 
-color vesper
+" color vesper
+color tempus_classic
