@@ -3,6 +3,7 @@
 ---
 
 Neovim dotfiles with majority of code written in vimscript 😋 
+> neovim@v.0.13.0
 
 ## Platforms
 
